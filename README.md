@@ -28,6 +28,10 @@ makes the agent plan and call about 8 tools on its own:
 
 ![Sahel chat: welcome message, example prompts in English and Arabic](docs/screenshots/sahel-chat.jpg)
 
+**Live answer from the deployed agent** (requirements, fee and timeline from the service data):
+
+![Sahel answering: documents, fee and timeline for a business license renewal](docs/screenshots/sahel-answer.jpg)
+
 ## Built with
 **Amazon Bedrock** (Claude Sonnet) · **Strands Agents SDK** · **Amazon Bedrock AgentCore** (Runtime, Memory, Gateway, Identity) ·
 AWS Lambda · Amazon Textract · Amazon Translate · Amazon DynamoDB · Amazon S3 · Bedrock Knowledge Base · Amazon Cognito ·
