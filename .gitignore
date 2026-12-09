@@ -1,0 +1,30 @@
+# Secrets: never commit
+.env
+.env.*
+*.env
+**/agentcore/.env.local
+cognito_config.json
+.aws/
+*credentials*
+*.pem
+*.key
+
+# Generated AgentCore project (created by scripts/deploy.sh from ./agent)
+/AgentCoreProject/
+/GovEaseTeam*/
+
+# Build / Python
+*.zip
+__pycache__/
+*.pyc
+.venv/
+venv/
+cdk.out/
+node_modules/
+.pytest_cache/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
