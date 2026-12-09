@@ -21,6 +21,13 @@ makes the agent plan and call about 8 tools on its own:
 6. **Follows up**: on your next visit it remembers your applications (AgentCore Memory) and reports their status.
 7. Replies in **Arabic or English**, with a right-to-left UI.
 
+## Screenshots
+**Sahel (سهل)**, the bilingual web UI: impact counters, the 7-step agent flow, and Arabic/English prompts.
+
+![Sahel home: impact counters and the 7-step agent flow](docs/screenshots/sahel-home.jpg)
+
+![Sahel chat: welcome message, example prompts in English and Arabic](docs/screenshots/sahel-chat.jpg)
+
 ## Built with
 **Amazon Bedrock** (Claude Sonnet) · **Strands Agents SDK** · **Amazon Bedrock AgentCore** (Runtime, Memory, Gateway, Identity) ·
 AWS Lambda · Amazon Textract · Amazon Translate · Amazon DynamoDB · Amazon S3 · Bedrock Knowledge Base · Amazon Cognito ·
