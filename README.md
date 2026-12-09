@@ -26,7 +26,7 @@ makes the agent plan and call about 8 tools on its own:
 AWS Lambda · Amazon Textract · Amazon Translate · Amazon DynamoDB · Amazon S3 · Bedrock Knowledge Base · Amazon Cognito ·
 Amazon SNS · CloudWatch GenAI Observability · built with **Kiro**.
 
-See [docs/architecture.md](docs/architecture.md) for the diagram.
+Architecture diagram: [docs/architecture.pdf](docs/architecture.pdf) (one page, for submission) · details in [docs/architecture.md](docs/architecture.md). Regenerate with `dot -Tpdf docs/architecture.dot -o docs/architecture.pdf`.
 
 ## Repository layout
 ```

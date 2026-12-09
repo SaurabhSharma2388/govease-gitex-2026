@@ -1,0 +1,44 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=22, labelloc=t, pad=0.4, nodesep=0.35, ranksep=0.7,
+         label=<<B>GovEase: agentic pre-check for UAE government services</B><BR/><FONT POINT-SIZE="13">GITEX 2026 AWS Agentic AI Hackathon · Amazon Bedrock + Strands Agents on Amazon Bedrock AgentCore · us-west-2</FONT>>];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, fillcolor="#ffffff", color="#545b64", penwidth=1.3];
+  edge [fontname="Helvetica", fontsize=10, color="#545b64"];
+
+  user [label="Citizen /\ntyping-centre staff", shape=ellipse, fillcolor="#f2f3f3"];
+  ui   [label="Streamlit web UI\nEnglish + Arabic (RTL)\nruns locally", fillcolor="#f2f3f3"];
+
+  subgraph cluster_ac {
+    label=<<B>Amazon Bedrock AgentCore</B>>; style="rounded,dashed"; color="#1a73e8"; fontcolor="#1a73e8"; fontsize=14;
+    rt  [label="Runtime: GovEaseAgent\nStrands Agents SDK\nplan → extract → cross-check →\ncheck requirements → confirm → submit", fillcolor="#e8f1fd", color="#1a73e8"];
+    mem [label="Memory\ngovease_memory\n(returning citizens)", fillcolor="#e8f1fd", color="#1a73e8"];
+    gw  [label="Gateway (MCP)\nworkshop-gateway", fillcolor="#e8f1fd", color="#1a73e8"];
+    idn [label="Identity\nOAuth M2M token", fillcolor="#e8f1fd", color="#1a73e8"];
+  }
+  llm [label="Amazon Bedrock\nClaude Sonnet", fillcolor="#fff4e5", color="#ff9900"];
+  grd [label="Bedrock Guardrails\n(baseline)", fillcolor="#fff4e5", color="#ff9900"];
+  cog [label="Amazon Cognito\nM2M client", fillcolor="#fff4e5", color="#ff9900"];
+
+  lam [label=<<B>Lambda: workshop-govease-tools</B><BR ALIGN="LEFT"/>extract_document<BR ALIGN="LEFT"/><B>cross_check_documents</B>  (new)<BR ALIGN="LEFT"/><B>check_requirements</B>  (new)<BR ALIGN="LEFT"/>lookup_service · submit_application<BR ALIGN="LEFT"/>check_status · book_appointment<BR ALIGN="LEFT"/>translate_text<BR ALIGN="LEFT"/>>, fillcolor="#fff4e5", color="#ff9900"];
+
+  subgraph cluster_kit {
+    label=<<B>Workshop starter kit (pre-provisioned)</B>>; style="rounded,dashed"; color="#1e8900"; fontcolor="#1e8900"; fontsize=14;
+    s3  [label="Amazon S3\ndocuments bucket\nprivate, encrypted", shape=cylinder, fillcolor="#eaf7e6", color="#1e8900"];
+    ddb [label="Amazon DynamoDB\nservices · citizens · applications", shape=cylinder, fillcolor="#eaf7e6", color="#1e8900"];
+    kb  [label="Bedrock Knowledge Base\nrequirements & fees\n(S3 Vectors)", shape=cylinder, fillcolor="#eaf7e6", color="#1e8900"];
+    sns [label="Amazon SNS\nstatus updates", fillcolor="#eaf7e6", color="#1e8900"];
+    ssm [label="Parameter Store\nresource IDs", fillcolor="#eaf7e6", color="#1e8900"];
+  }
+  tx [label="Amazon Textract\nFORMS + confidence", fillcolor="#fff4e5", color="#ff9900"];
+  tr [label="Amazon Translate\nArabic ⇄ English", fillcolor="#fff4e5", color="#ff9900"];
+  cw [label="CloudWatch\nGenAI Observability", fillcolor="#fff4e5", color="#ff9900"];
+
+  user -> ui;
+  ui -> s3 [label="upload docs"];
+  ui -> rt [label="invoke"];
+  rt -> llm [dir=both]; llm -> grd [style=dashed, arrowhead=none];
+  rt -> mem [dir=both];
+  rt -> idn [label="token"]; idn -> cog [style=dashed];
+  rt -> gw [label="MCP tools"]; gw -> lam;
+  lam -> tx; lam -> tr; lam -> ddb; lam -> kb; lam -> s3; lam -> sns; lam -> ssm [style=dashed];
+  rt -> cw [style=dashed, label="traces"];
+}
