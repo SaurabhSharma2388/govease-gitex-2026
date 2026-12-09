@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # After changing code in ./agent: copy it into the AgentCore project, update the Lambda, redeploy.
+export MSYS_NO_PATHCONV=1  # Git Bash: keep /app/workshop/... parameter names as-is
 set -euo pipefail
 export AWS_REGION=us-west-2 AWS_DEFAULT_REGION=us-west-2
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

@@ -3,6 +3,7 @@
 # Follows the workshop "Build the Agent > Do it yourself" steps, using the code in ./agent.
 # Safe to re-run. Run from the repo root in Git Bash / WSL / macOS / Linux (not PowerShell, not CloudShell).
 # Needs: AWS CLI with workshop credentials, AgentCore CLI and uv (installed in "Getting Started").
+export MSYS_NO_PATHCONV=1  # Git Bash: keep /app/workshop/... parameter names as-is
 set -euo pipefail
 
 export AWS_REGION=us-west-2 AWS_DEFAULT_REGION=us-west-2

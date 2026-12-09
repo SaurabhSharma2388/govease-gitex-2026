@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Test the GovEase demo scenarios against the deployed agent. Run from the repo root.
+export MSYS_NO_PATHCONV=1  # Git Bash: keep /app/workshop/... parameter names as-is
 set -uo pipefail
 export AWS_REGION=us-west-2 AWS_DEFAULT_REGION=us-west-2
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
